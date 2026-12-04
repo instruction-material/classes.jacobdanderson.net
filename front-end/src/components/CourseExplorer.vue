@@ -37,9 +37,9 @@ import {
 } from "@/modules/courseLessonPresentation";
 import { unmatchedCourseProgress } from "@/modules/courseProgressHistory";
 import { visibleCourseModules } from "@/modules/courseVisibility";
+import { cppOptionalStudioProjectKey } from "@/modules/cppOptionalStudioResources";
 import { dataScienceChartProjectKey } from "@/modules/dataScienceChartResources";
 import { dataScienceCleaningProjectKey } from "@/modules/dataScienceCleaningResources";
-import { cppOptionalStudioProjectKey } from "@/modules/cppOptionalStudioResources";
 import { dataScienceCsvProjectKey } from "@/modules/dataScienceCsvResources";
 import { dataScienceDashboardProjectKey } from "@/modules/dataScienceDashboardResources";
 import { dataScienceFoundationsProjectKey } from "@/modules/dataScienceFoundationsResources";
