@@ -42,6 +42,11 @@ const fixtures = JSON.parse(
 		"utf8"
 	)
 ) as Pack[];
+// Compare the published reading with the source README while allowing code spans
+// around workspace filenames. Import and export still require the exact source.
+const workspaceFilenameText = (content: string) =>
+	content.replace(/`(task\.sh|permissions\.md|[a-z-]+-notes\.md)`/g, "$1");
+
 const sourceRoot = (revision: string) =>
 	`https://github.com/instruction-material/Linux-Systems/tree/${revision}`;
 
@@ -108,8 +113,8 @@ it("preserves core and notebook identities, complete reading, reference privacy 
 				"reopens the matching core project"
 			);
 		}
-		expect(core.content).toContain(
-			fixtures
+		expect(workspaceFilenameText(core.content)).toContain(
+			workspaceFilenameText(fixtures
 				.find(f => f.pack === definition.pack)!
 				.files["README.md"]!.content.trim()
 				.replace(/\bTODO\b/g, "`TODO`")
@@ -171,7 +176,7 @@ it("preserves core and notebook identities, complete reading, reference privacy 
 				.replaceAll(
 					"pauses in an instructor walkthrough.",
 					"pauses in a guided walkthrough."
-				)
+				))
 		);
 		for (const role of ["starter", "reference"] as const) {
 			const link =
