@@ -106,13 +106,11 @@ it.each([false, true])(
 				["assignment", "Success criteria"]
 			]);
 
-			const file = expected.solutionLink!.split("/").at(-1)!;
 			const route = new URL(item.projectLink!, "https://classes.local");
 			expect(route.pathname).toBe("/ide");
 			expect(route.searchParams.get("classroom")).toBe("1");
-			expect(route.searchParams.get("starterUrl")).toBe(
-				pyGamesPinnedSourceUrl(file)
-			);
+			expect(route.searchParams.get("starterUrl")).toBe(expected.projectLink);
+			expect(item.solutionLink).toBe(staff ? expected.solutionLink : undefined);
 		}
 	}
 );
