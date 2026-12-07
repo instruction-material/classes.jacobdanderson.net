@@ -47,7 +47,7 @@
 	},
 	"overrides": {
 		"defu": "6.1.6",
-		"minimatch": "11.0.8",
+		"minimatch": "11.0.10",
 		"brace-expansion": "5.0.12",
 		"js-yaml": "4.3.1",
 		"glob": "14.0.7",
@@ -74,7 +74,7 @@
 				"picomatch": "file:vendor/classes-picomatch-2.3.2-classes.1.tgz"
 			}
 		},
-		"vue-i18n": "^11.4.17",
+		"vue-i18n": "^11.4.24",
 		"vite": "8.1.6",
 		"vue-router": "^5.0.4",
 		"undici": "7.30.1",
@@ -93,7 +93,7 @@
 			"qs": "6.16.1"
 		},
 		"braces": "$braces",
-		"cross-spawn@7": "7.1.0",
+		"cross-spawn@7": "7.1.1",
 		"terser@5": "5.51.3",
 		"ws@8": "8.23.1"
 	},
