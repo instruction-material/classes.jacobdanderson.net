@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, it } from "vitest";
 import { assemblyCourseProjectKey } from "@/modules/assemblyProjectResources";
+import { isLessonLearningItem } from "@/modules/courseLessonPresentation";
 import { useAppStore } from "@/stores/app";
 import { useCoursesStore } from "@/stores/courses";
 import { assemblyCourse } from "@/stores/courses/assembly";
@@ -35,7 +36,7 @@ function requireModule(title: string) {
 	return module;
 }
 
-describe("Assembly learner flow", () => {
+describe("assembly learner flow", () => {
 	it("keeps thirteen baseline units and one optional pathway archive", () => {
 		expect(
 			assemblyCourse.modules.slice(0, 13).map(module => module.title)
@@ -121,7 +122,7 @@ describe("Assembly learner flow", () => {
 		const setup = requireModule("ASM0 Setup and Tooling");
 		const calls = requireModule("Unit 6: Calling Conventions and ABI");
 		const readiness = setup.curriculum.find(
-			item => item.title === "ASM0 Project 0: Target and Trace Readiness"
+			item => item.title === "Setup and Trace Readiness Checklist"
 		);
 		const setupText = setup.curriculum.map(item => item.content).join("\n");
 
@@ -145,9 +146,7 @@ describe("Assembly learner flow", () => {
 			"Unit 12: Security and Reliability Visibility"
 		);
 		const contract = endpoint.curriculum.find(
-			item =>
-				item.title ===
-				"ASM12 Defensive Reverse-Trace Completion Contract"
+			item => item.title === "Toy Program Trace Checklist"
 		);
 
 		expect(endpoint.curriculum[0]?.content).toContain(
@@ -196,6 +195,23 @@ it("continues each archive activity in its original role-specific project", asyn
 			});
 		}
 		const course = await useCoursesStore().loadCourseById("assembly");
+		const readings = course!.modules.flatMap(module => module.curriculum);
+		const setup = readings.find(
+			item =>
+				item.id ===
+				"assembly-asm0-setup-and-tooling-curriculum-asm0-project-0-target-and-trace-readiness"
+		);
+		expect(setup).toBeDefined();
+		expect(isLessonLearningItem(setup!)).toBe(true);
+		const capstone = readings.find(item =>
+			item.content.includes(
+				"Review these checks after Reverse-Engineer a Toy Program"
+			)
+		);
+		expect(capstone?.aliases).toContain(
+			"assembly-unit-12-security-and-reliability-visibility-curriculum-asm12-defensive-reverse-trace-completion-contract"
+		);
+		expect(isLessonLearningItem(capstone!)).toBe(true);
 		const items = course?.modules.find(
 			module => module.kind === "appendix"
 		)?.supplementalProjects;
