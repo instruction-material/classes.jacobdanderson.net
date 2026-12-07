@@ -337,6 +337,27 @@ it("preserves published assignment identities across the complete catalog", asyn
 			learnerItems.every(item => !item.solutionLink),
 			id
 		).toBe(true);
+		if (id === "usaco-bronze") {
+			for (const role of [staff, learner]) {
+				const lessons = role.modules.flatMap(
+					module => module.curriculum
+				);
+				for (const [title, finalInstruction] of [
+					[
+						"Simulation Mastery Gate",
+						"repeating a sample does not establish this transfer."
+					],
+					[
+						"Complete Search Mastery Gate",
+						"Retain the state-space bound, independent check and a corrected counterexample"
+					]
+				]) {
+					const gate = lessons.find(item => item.title === title);
+					expect(gate?.contentKind, title).toBe("reading");
+					expect(gate?.content, title).toContain(finalInstruction);
+				}
+			}
+		}
 		results.push({ id, items: actual.length, learnerSafe: true });
 		if (output) {
 			writeFileSync(
