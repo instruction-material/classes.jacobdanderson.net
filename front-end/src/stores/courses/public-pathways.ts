@@ -78,6 +78,8 @@ export const coursePublicPathways: CoursePublicPathway[] = [
 			"python-level-2",
 			"python-level-2-classroom",
 			"python-level-3",
+			"software-testing",
+			"python-networking",
 			"python-to-java-and-cpp-bridge"
 		],
 		audience:
@@ -497,7 +499,12 @@ export const coursePublicPathways: CoursePublicPathway[] = [
 		id: "java-pathway",
 		title: "Java Visual-First Core and Advanced OOP",
 		adminPriority: "soon",
-		courseIds: ["java-level-1", "java-level-2", "java-level-3"],
+		courseIds: [
+			"java-level-1",
+			"java-level-2",
+			"java-level-3",
+			"java-databases-and-http"
+		],
 		audience:
 			"Students moving from first-week Karel robot worlds into text Java, object-oriented design, inheritance, interfaces, abstract classes, records, optional graphics projects, and application work.",
 		prerequisiteSummary:

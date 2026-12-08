@@ -94,6 +94,22 @@ export const courseCatalog: CourseCatalogEntry[] = [
 			)
 	},
 	{
+		id: "python-networking",
+		name: "Python Networking",
+		load: () =>
+			import("./python-networking").then(
+				({ pythonNetworkingCourse }) => pythonNetworkingCourse
+			)
+	},
+	{
+		id: "software-testing",
+		name: "Software Testing",
+		load: () =>
+			import("./software-testing").then(
+				({ softwareTestingCourse }) => softwareTestingCourse
+			)
+	},
+	{
 		id: "data-science-in-python",
 		name: "Data Science in Python",
 		load: () =>
@@ -391,6 +407,14 @@ export const courseCatalog: CourseCatalogEntry[] = [
 		load: () =>
 			import("./java-level-2").then(
 				({ javaLevel2Course }) => javaLevel2Course
+			)
+	},
+	{
+		id: "java-databases-and-http",
+		name: "Java Databases and HTTP",
+		load: () =>
+			import("./java-databases-and-http").then(
+				({ javaDatabasesAndHttpCourse }) => javaDatabasesAndHttpCourse
 			)
 	},
 	{

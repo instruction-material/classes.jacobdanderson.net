@@ -50,7 +50,12 @@ export const coursePathwayMaps: CoursePathwayMap[] = [
 			},
 			{
 				title: "Choose your next step",
-				courseIds: ["python-level-3", "python-to-java-and-cpp-bridge"]
+				courseIds: [
+					"python-level-3",
+					"software-testing",
+					"python-networking",
+					"python-to-java-and-cpp-bridge"
+				]
 			}
 		]
 	},
@@ -64,7 +69,11 @@ export const coursePathwayMaps: CoursePathwayMap[] = [
 		stages: [
 			{ title: "Visual foundations", courseIds: ["java-level-1"] },
 			{ title: "Classes and objects", courseIds: ["java-level-2"] },
-			{ title: "Advanced object design", courseIds: ["java-level-3"] }
+			{ title: "Advanced object design", courseIds: ["java-level-3"] },
+			{
+				title: "Persistence and HTTP",
+				courseIds: ["java-databases-and-http"]
+			}
 		]
 	},
 	{
